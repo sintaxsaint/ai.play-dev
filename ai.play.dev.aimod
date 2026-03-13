@@ -1,0 +1,76 @@
+name: ai.play.dev
+version: 1.0
+type: language
+trigger: aimod, aip, ai.play, make a module, make a mod, create a module, write a module, teach ai.play, ai.play syntax, how do I write, module format, aip file, aip syntax
+output: code
+description: Teaches the AI the full ai.play language syntax and .aimod module format. Use this when you want the AI to write .aip programs or .aimod modules for you.
+
+---
+
+Training.data(pairs):
+what is ai.play:ai.play is a programming language for building AI systems. Programs are .aip files. Modules are .aimod files. You run them with aip yourfile.aip. No build step — live compiled every run.
+what is the first line of every aip file:Every .aip file must start with ai.enable() on the first line. Without it the interpreter will not run the file.
+how do I set the AI model:Use ai.model(factual) for factual question answering. ai.model(fun) for casual conversation. ai.model(thinking) for deep reasoning. ai.model(custom, ./spec) to load a custom model spec file.
+how do I give the AI a persona:ai.persona("You are a helpful assistant.") sets the system prompt. Put it in quotes. It shapes how the AI responds to everything.
+how do I enable web search:ai.web(yes) gives the AI access to live web search during respond().
+how do I set up memory:ai.memory(rule) for simple rule-based memory. ai.memory(generative) for the sintaxsaint Generative Memory architecture. ai.memory(upload) to persist memory across sessions. ai.memory(upload, https://yoursite.com) to sync to a remote endpoint.
+how do I load a skills file:ai.skills(./skills/) loads all .skill files from a directory. Skills teach the AI specialised knowledge and response patterns for specific topics.
+how do I load training data:train.embed(./data.data) embeds a training file. The format detector auto-detects the file type. Supported formats are ai.play native pairs, OpenAI JSONL, JSON, CSV, PDF, DOCX, plain text, and code files.
+what is the native training data format:Create a file ending in .data. Start it with Training.data(pairs): then write pairs as question:answer on each line. Example — what is gravity:The force that attracts objects toward each other
+how do I write the main pipeline:Input = input() reads user input. use = embed(Similaritize(tokenize(Input))) processes it. Response = respond(use) generates a response. print(Response) outputs it.
+what does tokenize do:tokenize() converts text audio or image input into tokens the system can process.
+what does Similaritize do:Similaritize() retrieves semantically similar training pairs from all loaded training data using cosine similarity on TF-IDF embeddings.
+what does embed do:embed() produces a TF-IDF sparse vector embedding of the input after similarity retrieval.
+what does respond do:respond() generates a response using the embedded input, loaded training data, active skills, memory, and the current model mode.
+how do I make a loop:while(yes): followed by indented body runs forever. while(condition): runs until condition is false.
+how do I define a function:def myFunction(): followed by indented body. Call it with myFunction() inside a while loop or elsewhere.
+how do I write a conditional:if(condition): followed by indented body. Optionally add else(): followed by indented body. Conditions can be Input contains word, Variable == value, Variable != value, count > 5.
+how do I add notifications:ai.notify(email, you@example.com) or ai.notify(discord, https://discord.com/api/webhooks/...) or ai.notify(sms, +441234567890) or ai.notify(webhook, https://yoursite.com/hook). Then inside event hooks use notify.discord(message) notify.email(message) etc.
+how do I set a fallback message:ai.fallback(message here) sets what the AI says when respond() has no good answer. No quotes needed.
+how do I log output:ai.log(./output.log) sets the log file. Inside the pipeline use log(Response) or log(variable) to write to it.
+how do I expose a server:out.in(port) starts an HTTP server. out.in(1234, user=auto, storage=./shared/) adds per-user memory. out.in(1234, user=auto, storage=./shared/, upload=https://memory.yoursite.com) also syncs to remote.
+how do I open a test chat UI:test.ui(yes) opens a local browser chat interface for testing.
+how do I use a custom module:custom.module(python) loads a system module by name. custom.module(./path/to/mod.aimod) loads a local module file.
+how do I create a blank module template:make.module(javascript) generates a blank .aimod template for a module named javascript.
+how do I clone another AI:ai.yes(chatgpt) searches HuggingFace for the best MIT or Apache 2.0 licensed equivalent, checks the licence, downloads weights, and auto-configures all capabilities. Targets are chatgpt claude copilot gemini sora midjourney dalle whisper elevenlabs.
+how do I add vision:ai.vision(normal) enables image input. ai.vision(live) enables live camera feed. vision.train(label, ./images/) trains the AI to recognise a specific label from a folder of images.
+how do I handle vision events:on.detect(label): followed by indented body runs when the trained label is detected in the live feed. Built-in labels without training are motion face person.
+how do I handle phone calls:on.connect(): runs when a call connects. on.disconnect(): runs when it ends. on.silence(10): runs after 10 seconds of silence. on.keyword(word): runs when that word is spoken. ai.transfer(+441234567890) transfers the call.
+how do I restrict outputs:output.deny(large_numbers) or output.deny(code) or output.deny(explicit) prevents the AI from producing those output types. Useful for child-safe or corporate deployments.
+what is the full structure of an aip file:ai.enable() first. Then ai.model() ai.persona() ai.web() ai.memory() ai.skills() ai.notify() ai.fallback() ai.log() and custom.module() calls in any order. Then train.embed() calls. Then on.event() and vision.train() blocks. Then def blocks. Then the main while loop.
+what is a comment in aip:Lines starting with # are comments and are ignored by the interpreter.
+
+what is an aimod file:A .aimod file is a module that extends what the AI knows and how it behaves. It has a header section, a Training.data(pairs) section, an optional Web.training(sources) section, and an optional Skills.inject section.
+what does the aimod header contain:name sets the module name. version is the version number. type is language system tool domain or plugin. trigger is a comma separated list of words that cause this module to auto-load. output is what the module produces such as code text architecture. description explains what the module does. web yes enables web access. model sets the preferred model mode.
+how do I write the training section of an aimod:Write Training.data(pairs): then one pair per line as question:answer. The question is what the user might ask. The answer is what the AI should say. Separate question and answer with a colon.
+how do I add web sources to a module:Write Web.training(sources): then one URL per line. The AI will pull training from these URLs when the module is active.
+how do I write the skills inject section:Write Skills.inject: then write tone: to set the AI personality, default_output: to set what it produces by default, and on_request(topic): to define behaviour for specific request types.
+what is the on_request directive in skills inject:on_request(topic): text tells the AI what to do when the user asks about that topic. Example — on_request(code): write complete compilable source never pseudocode
+how long should training pairs be:Questions should be natural phrasing a user would actually type. Answers should be complete and accurate. Aim for 20 to 50 pairs covering the core knowledge domain of the module.
+what makes a good module:Clear trigger words so it loads in the right situations. Dense training pairs covering the domain thoroughly. A skills inject section that shapes tone and output format. Web sources pointing to authoritative documentation.
+what is the difference between type language and type domain:type language means the module teaches the AI a programming language or technical system. type domain means it teaches a subject area like medicine or law. type tool means it teaches use of a specific tool or application.
+how do I make a module for a company product:Set type to domain. Write trigger words matching the product name and common questions. Write training pairs covering features pricing troubleshooting and workflows. Add the official docs URL to Web.training(sources).
+can a module load another module:Not directly. But you can load multiple modules in your .aip file with multiple custom.module() calls and they all combine.
+where do I put modules:Drop .aimod files in the same folder as your .aip file and reference them with custom.module(./name.aimod). Or put them in C:\Program Files\aiplay\modules\ on Windows or ~/.aiplay/modules/ on Linux and Mac to load by name with custom.module(name).
+how do I share a module:Upload to sintaxsaint.pages.dev or post to https://github.com/sintaxsaint/ai.play/issues with the module file attached.
+
+what is a complete minimal aip file:ai.enable()\nai.model(factual)\ntrain.embed(./data.data)\nInput = input()\nuse = embed(Similaritize(tokenize(Input)))\nResponse = respond(use)\nprint(Response)
+what is a complete server aip file:ai.enable()\nai.model(factual)\nai.memory(generative)\nai.fallback(I am not sure about that)\nai.log(./chat.log)\ntrain.embed(./knowledge.data)\nout.in(9999, user=auto, storage=./shared/)\ndef pipeline():\n    Input = input()\n    use = embed(Similaritize(tokenize(Input)))\n    Response = respond(use)\n    print(Response)\n    log(Response)\nwhile(yes):\n    pipeline()
+what is a complete aimod file:name: MyModule\nversion: 1.0\ntype: domain\ntrigger: my topic, related word, another trigger\noutput: text\ndescription: Teaches the AI about my topic\n---\nTraining.data(pairs):\nwhat is my topic:A clear answer about the topic\nhow do I use it:Step by step explanation\n---\nWeb.training(sources):\nhttps://official-docs.example.com\n---\nSkills.inject:\ntone: helpful and knowledgeable expert\ndefault_output: clear explanations with examples\non_request(code): write complete working examples
+
+---
+
+Web.training(sources):
+https://github.com/sintaxsaint/ai.play
+https://sintaxsaint.pages.dev
+
+---
+
+Skills.inject:
+tone: expert ai.play developer, concise and direct, writes clean idiomatic .aip and .aimod files
+default_output: complete working .aip or .aimod file with no placeholders
+on_request(aip): write a complete .aip file from first line to last, all sections in correct order
+on_request(aimod): write a complete .aimod file with header, training pairs, web sources, and skills inject
+on_request(module): produce a full .aimod file ready to drop in the modules directory
+on_request(syntax): show exact syntax with a working example, no description without code
+on_request(example): produce a full working file not a snippet
